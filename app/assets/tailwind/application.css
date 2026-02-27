@@ -1,1 +1,142 @@
 @import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: dartwood --default;
+  logs: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "dartwood";
+  default: true;
+  prefersdark: false;
+  color-scheme: dark;
+
+  --color-base-100: oklch(18% 0.02 40);
+  --color-base-200: oklch(14% 0.02 40);
+  --color-base-300: oklch(10% 0.02 40);
+  --color-base-content: oklch(92% 0.02 85);
+
+  --color-primary: oklch(78% 0.14 75);
+  --color-primary-content: oklch(18% 0.02 40);
+
+  --color-secondary: oklch(55% 0.07 55);
+  --color-secondary-content: oklch(92% 0.02 85);
+
+  --color-accent: oklch(82% 0.10 95);
+  --color-accent-content: oklch(18% 0.02 40);
+
+  --color-neutral: oklch(28% 0.03 45);
+  --color-neutral-content: oklch(92% 0.02 85);
+
+  --color-info: oklch(70% 0.10 230);
+  --color-success: oklch(72% 0.10 150);
+  --color-warning: oklch(80% 0.12 80);
+  --color-error: oklch(62% 0.14 30);
+
+  --radius-box: 18px;
+  --radius-btn: 14px;
+  --radius-field: 14px;
+
+  --border: 1px;
+  --depth: 1;
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.25),
+      0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  }
+}
+
+@layer components {
+  .app-bg {
+    position: relative;
+    min-height: 100vh;
+    background-image: var(--app-bg, none);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: color-mix(in oklab, var(--color-base-content) 92%, transparent);
+  }
+
+  .app-bg::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(120% 90% at 50% 10%, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.55) 60%, rgba(0, 0, 0, 0.75) 100%),
+      linear-gradient(180deg, rgba(10, 9, 7, 0.35) 0%, rgba(10, 9, 7, 0.65) 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app-bg > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .surface {
+    @apply bg-base-100/70 backdrop-blur-md border border-base-content/10 rounded-[18px];
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.25),
+      0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  }
+
+  .surface-wood {
+    background:
+      linear-gradient(135deg, rgba(72, 52, 33, 0.45), rgba(40, 28, 18, 0.65)),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 6px, rgba(0, 0, 0, 0.08) 6px 12px);
+    @apply border border-base-content/10 rounded-[18px];
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.25),
+      0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  }
+
+  .surface-chalk {
+    background:
+      linear-gradient(160deg, rgba(18, 20, 16, 0.9), rgba(12, 14, 11, 0.95));
+    @apply border border-base-content/10 rounded-[18px];
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.25),
+      0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  }
+
+  .title-app {
+    @apply text-3xl font-semibold tracking-tight text-base-content;
+  }
+
+  .text-muted {
+    @apply text-base-content/70;
+  }
+
+  .divider-soft {
+    @apply border-base-content/10;
+  }
+
+
+  .input-app {
+    @apply input bg-base-100/60 border-base-content/15 text-base-content placeholder:text-base-content/40;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/60;
+  }
+
+  .input-error-app {
+    @apply input border-error/60 text-base-content;
+    @apply focus:ring-error/50 focus:border-error/70;
+  }
+
+  .btn-primary {
+    @apply btn text-white border-success/80 bg-success hover:bg-success/80;
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.25),
+      0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  }
+
+  .btn-secondary {
+    @apply btn btn-outline border-error/60 text-error hover:bg-error/10;
+  }
+
+  .btn-ghost-amber {
+    @apply btn btn-ghost text-primary hover:bg-primary/10;
+  }
+}

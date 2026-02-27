@@ -1,24 +1,23 @@
 <% content_for :title, "Nouvelle Partie | Darts Leaderboard" %>
 
 <div class="mx-auto max-w-4xl">
-  <section class="relative overflow-hidden rounded-3xl border border-stone-200 bg-white p-7 shadow-sm sm:p-9">
-    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(22,163,74,0.10),_transparent_45%),radial-gradient(circle_at_bottom_right,_rgba(185,28,28,0.08),_transparent_40%)]"></div>
-    <div class="relative">
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">Création</p>
-      <h1 class="mt-3 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">Nouvelle Partie</h1>
-      <p class="mt-3 text-sm text-stone-600">
+  <section class="surface-wood p-7 sm:p-9">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Création</p>
+      <h1 class="mt-3 text-3xl font-bold tracking-tight text-base-content sm:text-4xl">Nouvelle Partie</h1>
+      <p class="mt-3 text-sm text-muted">
         Sélectionne l’ordre d’arrivée final. Les points sont attribués automatiquement selon le classement.
       </p>
     </div>
   </section>
 
-  <section class="mt-6 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+  <section class="surface mt-6 p-5 sm:p-6">
     <% if @active_players.size < 2 %>
-      <div class="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+      <div class="alert alert-warning border border-warning/40 bg-warning/10 text-warning shadow-soft">
         Il faut au moins 2 joueurs actifs pour créer une partie.
       </div>
       <div class="mt-4">
-        <%= link_to "Gérer les joueurs", players_path, class: "inline-flex items-center rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-600" %>
+        <%= link_to "Gérer les joueurs", players_path, class: "btn-primary" %>
       </div>
     <% else %>
       <%= simple_form_for :match, url: matches_path, html: { class: "space-y-6" } do |f| %>
@@ -26,33 +25,33 @@
           <%= f.input :played_on,
                       label: "Date de la partie",
                       as: :string,
-                      label_html: { class: "text-sm font-medium text-stone-700" },
+                      label_html: { class: "text-sm font-medium text-base-content/80" },
                       input_html: {
                         type: "date",
                         value: Date.current,
-                        class: "mt-1 w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-stone-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+                        class: "input-app mt-1 w-full"
                       } %>
         </div>
 
         <div>
-          <h2 class="text-base font-semibold text-stone-900">Classement final</h2>
-          <p class="mt-1 text-sm text-stone-600">Un joueur différent pour chaque position.</p>
+          <h2 class="text-base font-semibold text-base-content">Classement final</h2>
+          <p class="mt-1 text-sm text-muted">Un joueur différent pour chaque position.</p>
           <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <% @active_players.size.times do |index| %>
               <div>
-                <label class="mb-1 block text-sm font-medium text-stone-700">Position <%= index + 1 %></label>
+                <label class="mb-1 block text-sm font-medium text-base-content/80">Position <%= index + 1 %></label>
                 <%= select_tag "ordered_player_ids[]",
                                options_from_collection_for_select(@active_players, :id, :name),
                                prompt: "Sélectionner un joueur",
-                               class: "w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-stone-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200" %>
+                               class: "input-app w-full" %>
               </div>
             <% end %>
           </div>
         </div>
 
         <div class="flex flex-wrap gap-2">
-          <%= f.button :submit, "Enregistrer la partie", class: "inline-flex items-center rounded-md bg-red-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-600" %>
-          <%= link_to "Annuler", matches_path, class: "inline-flex items-center rounded-md border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:bg-stone-50" %>
+          <%= f.button :submit, "Enregistrer la partie", class: "btn-primary" %>
+          <%= link_to "Annuler", matches_path, class: "btn-secondary" %>
         </div>
       <% end %>
     <% end %>
