@@ -13,9 +13,10 @@
 
     <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="icon" href="<%= asset_path("favicon.ico") %>" sizes="any">
+    <link rel="icon" href="<%= asset_path("favicon.svg") %>" type="image/svg+xml">
+    <link rel="icon" href="<%= asset_path("favicon-96x96.png") %>" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="<%= asset_path("apple-touch-icon.png") %>" sizes="180x180">
     <meta name="theme-color" content="#1b1a16">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
